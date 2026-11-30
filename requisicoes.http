@@ -1,0 +1,44 @@
+### Roteiro de demonstração — use com a extensão REST Client (VS Code) ou copie para o curl
+@base = http://localhost:8000
+
+### 1. cadastrar livro
+POST {{base}}/livros
+Content-Type: application/json
+
+{"titulo": "Dom Casmurro", "autor": "Machado de Assis"}
+
+### 2. cadastrar membro
+POST {{base}}/membros
+Content-Type: application/json
+
+{"nome": "Ana", "email": "ana@email.com"}
+
+### 3. listar livros (disponivel: true)
+GET {{base}}/livros
+
+### 4. emprestar → 201
+POST {{base}}/emprestimos
+Content-Type: application/json
+
+{"livro_id": 1, "membro_id": 1}
+
+### 5. listar livros (disponivel: false)
+GET {{base}}/livros
+
+### 6. emprestar de novo → 409
+POST {{base}}/emprestimos
+Content-Type: application/json
+
+{"livro_id": 1, "membro_id": 1}
+
+### 7. devolver → data_devolucao preenchida
+POST {{base}}/emprestimos/1/devolucao
+
+### 8. devolver de novo → 409
+POST {{base}}/emprestimos/1/devolucao
+
+### 9. livro inexistente → 404
+POST {{base}}/emprestimos
+Content-Type: application/json
+
+{"livro_id": 99, "membro_id": 1}

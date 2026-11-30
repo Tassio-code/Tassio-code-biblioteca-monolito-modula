@@ -1,0 +1,33 @@
+services:
+
+  # ---------- Banco de dados: PostgreSQL em container PRÓPRIO ----------
+  # Um banco só (monolito modular = 1 quantum), mas com um schema por módulo.
+  banco:
+    image: postgres:16
+    container_name: biblioteca-banco
+    environment:
+      POSTGRES_USER: biblioteca
+      POSTGRES_PASSWORD: biblioteca
+      POSTGRES_DB: biblioteca
+    volumes:
+      - dados:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U biblioteca -d biblioteca"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # ---------- Aplicação: o monolito (uma única unidade de implantação) ----------
+  app:
+    build: .
+    container_name: biblioteca-app
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql+psycopg://biblioteca:biblioteca@banco:5432/biblioteca
+    depends_on:
+      banco:
+        condition: service_healthy
+
+volumes:
+  dados:

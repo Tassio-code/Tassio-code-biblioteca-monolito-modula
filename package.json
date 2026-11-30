@@ -1,0 +1,23 @@
+{
+  "name": "biblioteca-monolito-modular",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Trabalho de Arquitetura de Software — Biblioteca em monolito modular (organização B)",
+  "main": "dist/src/main.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/src/main.js",
+    "dev": "tsc -p tsconfig.json && node dist/src/main.js",
+    "test": "tsc -p tsconfig.json && node --test \"dist/tests/**/*.test.js\""
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "fastify": "^5.2.0",
+    "pg": "^8.13.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/pg": "^8.11.0",
+    "typescript": "^5.6.0"
+  }
+}
