@@ -26,4 +26,4 @@ As tabelas são criadas com `CREATE TABLE IF NOT EXISTS` ao subir a aplicação.
 - Senha e usuário fixos no compose: aceitável para o trabalho, inadequado para
   produção.
 - `CREATE TABLE IF NOT EXISTS` não evolui esquema existente; em produção seriam necessárias
-  migrações (ex.: Alembic).
+  migrações (ex.: node-pg-migrate).

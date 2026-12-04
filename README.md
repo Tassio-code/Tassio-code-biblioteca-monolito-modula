@@ -121,7 +121,7 @@ tests/                        testes sem banco (falsos em memória)
 | 006 | Injeção de dependência manual em `montagem.ts` |
 | 007 | Uma transação por requisição |
 | 008 | Trava de linha e índice único parcial contra empréstimo duplo |
-| 009 | Implementação em TypeScript (Fastify + pg) no lugar de Python |
+| 009 | Implementação em TypeScript (Fastify + pg), sem ORM |
 
 Cada ADR traz contexto, alternativas consideradas, decisão e consequências positivas e negativas.
 
