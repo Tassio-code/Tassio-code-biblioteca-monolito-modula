@@ -25,14 +25,10 @@ async function iniciar(): Promise<void> {
   await criarSchemasETabelas(MODULOS);
 
   const app = Fastify({ logger: true });
-  instalarUnidadeDeTrabalho(app);
-
-  await app.register(rotasDoAcervo);
-  await app.register(rotasDaCirculacao);
-
-  app.get("/", async () => ({ status: "ok", modulos: MODULOS.map((m) => m.schema) }));
 
   // ---------- tradução de erros de negócio -> HTTP ----------
+  // Precisa vir ANTES de registrar os módulos: cada módulo registrado ganha um contexto
+  // próprio do Fastify, que herda o tratador de erros existente naquele momento.
   app.setErrorHandler((erro: unknown, _req, reply) => {
     if (erro instanceof NaoEncontrado) return reply.code(404).send({ erro: erro.message });
     if (erro instanceof RegraDeNegocio) return reply.code(409).send({ erro: erro.message });
@@ -46,6 +42,13 @@ async function iniciar(): Promise<void> {
     app.log.error(erro);
     return reply.code(500).send({ erro: "Erro interno." });
   });
+
+  instalarUnidadeDeTrabalho(app);
+
+  await app.register(rotasDoAcervo);
+  await app.register(rotasDaCirculacao);
+
+  app.get("/", async () => ({ status: "ok", modulos: MODULOS.map((m) => m.schema) }));
 
   await app.listen({ port: 8000, host: "0.0.0.0" });
 }
